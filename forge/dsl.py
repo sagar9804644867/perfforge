@@ -20,7 +20,22 @@ import re
 
 from forge.scenario import Extractor, Request, Scenario, Transaction, slug
 
-EXAMPLE = __doc__.split("\n\n", 1)[1].strip().replace("    ", "", 1)
+EXAMPLE = """BASE https://api.example.com
+STEP Login
+POST /api/login {"username":"${user}","password":"${pass}"}
+HEADER Content-Type: application/json
+EXTRACT token $.access_token
+EXPECT 200
+THINK 3000
+STEP Search
+GET /api/search?q=${term}
+HEADER Authorization: Bearer ${token}
+EXPECT 200
+CONTAINS results
+THINK 3000
+DATA user, pass, term
+DATA alice, Secret1, shoes
+DATA bob, Secret2, boots"""
 
 
 def parse(text: str, app: str = "App", prefix: str = "API") -> Scenario:
@@ -28,7 +43,8 @@ def parse(text: str, app: str = "App", prefix: str = "API") -> Scenario:
     tx, req, data, errors = None, None, [], []
     base = None
     for n, raw in enumerate(text.splitlines(), start=1):
-        line = re.sub(r"\s+\(.*\)\s*$", "", raw).strip()
+        # drop side notes written after 2+ spaces, e.g.  "EXTRACT token $.x      (JSONPath)   or ..."
+        line = re.sub(r"\s{2,}\((?:[^\"{}]*)$|\s{2,}\(.*\)\s*(?:or\s.*)?$", "", raw).strip()
         if not line or line.startswith("#"):
             continue
         word, _, rest = line.partition(" ")
