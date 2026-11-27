@@ -1,0 +1,78 @@
+{
+  "generated": "2026-11-27T16:57:29+00:00",
+  "rule_based": [
+    {
+      "app": "MobiBank",
+      "case": "HAR x2 (mobile banking: OAuth, CSRF, nonces, OTP)",
+      "ok": true,
+      "checkpoint": true,
+      "replay": true,
+      "samples": 20,
+      "failures": [],
+      "seconds": 0.8
+    },
+    {
+      "app": "ShopKart",
+      "case": "HAR x2, no step markers (GraphQL, JWT, ETag, XML)",
+      "ok": true,
+      "checkpoint": true,
+      "replay": true,
+      "samples": 14,
+      "failures": [],
+      "seconds": 0.6
+    },
+    {
+      "app": "ShopWeb",
+      "case": "HAR x2 (web: one-time CSRF in HTML, cookie session)",
+      "ok": true,
+      "checkpoint": true,
+      "replay": true,
+      "samples": 12,
+      "failures": [],
+      "seconds": 0.0
+    },
+    {
+      "app": "SAPFiori",
+      "case": "HAR x2 (SAP Fiori: x-csrf-token fetch, OData $batch)",
+      "ok": true,
+      "checkpoint": true,
+      "replay": true,
+      "samples": 12,
+      "failures": [],
+      "seconds": 0.5
+    },
+    {
+      "app": "AIChat",
+      "case": "HAR x2 (AI chatbot: streaming LLM, RAG)",
+      "ok": true,
+      "checkpoint": true,
+      "replay": true,
+      "samples": 8,
+      "failures": [],
+      "seconds": 1.1
+    },
+    {
+      "app": "AIChat",
+      "case": "OpenAPI 3 spec (no recording)",
+      "ok": true,
+      "checkpoint": true,
+      "replay": true,
+      "samples": 10,
+      "failures": [],
+      "seconds": 1.1
+    },
+    {
+      "app": "AIChat",
+      "case": "Postman collection (no recording)",
+      "ok": true,
+      "checkpoint": true,
+      "replay": true,
+      "samples": 8,
+      "failures": [],
+      "seconds": 1.1
+    }
+  ],
+  "ai": [],
+  "rule_based_rate": "7/7",
+  "ai_rate": null
+}

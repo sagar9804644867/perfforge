@@ -1,0 +1,111 @@
+openapi: 3.0.3
+info:
+  title: AI Chat Support API
+  version: "1.4"
+servers:
+  - url: http://127.0.0.1:{port}
+    variables:
+      port:
+        default: "8080"
+security:
+  - bearerAuth: []
+paths:
+  /api/login:
+    post:
+      operationId: login
+      summary: Login
+      security: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username: {type: string, example: asha}
+                password: {type: string, example: "Asha@123"}
+      responses:
+        "200":
+          description: token
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  access_token: {type: string}
+                  expires_in: {type: integer}
+  /api/conversations:
+    post:
+      operationId: createConversation
+      summary: New conversation
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                model: {type: string, example: gpt-4o-mini}
+      responses:
+        "200":
+          description: created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Conversation"
+  /api/conversations/{id}:
+    get:
+      operationId: getConversation
+      summary: Open conversation
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: string}}
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Conversation"
+  /api/rag/search:
+    post:
+      operationId: searchKnowledgeBase
+      summary: Search knowledge base
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                query: {type: string, example: "What is your refund policy?"}
+                top_k: {type: integer, example: 2}
+      responses:
+        "200": {description: documents}
+  /v1/chat/completions:
+    post:
+      operationId: chat
+      summary: Ask assistant
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                model: {type: string, example: gpt-4o-mini}
+                conversation_id: {type: string}
+                stream: {type: boolean, example: true}
+                messages:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      role: {type: string, example: user}
+                      content: {type: string, example: "What is your refund policy?"}
+      responses:
+        "200": {description: streamed answer}
+components:
+  securitySchemes:
+    bearerAuth: {type: http, scheme: bearer}
+  schemas:
+    Conversation:
+      type: object
+      properties:
+        id: {type: string}
+        model: {type: string}

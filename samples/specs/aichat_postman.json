@@ -1,0 +1,20 @@
+{
+  "info": {"name": "AI Chat Support", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "variable": [{"key": "baseUrl", "value": "http://127.0.0.1:8080"}, {"key": "username", "value": "neha"}, {"key": "password", "value": "Neha@123"}],
+  "item": [
+    {"name": "Auth", "item": [
+      {"name": "Login", "request": {"method": "POST", "url": "{{baseUrl}}/api/login", "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\"username\": \"{{username}}\", \"password\": \"{{password}}\"}"}},
+       "event": [{"listen": "test", "script": {"exec": ["pm.test('ok', () => pm.response.to.have.status(200));", "var jsonData = pm.response.json();", "pm.environment.set(\"token\", jsonData.access_token);"]}}]}
+    ]},
+    {"name": "Chat", "item": [
+      {"name": "New conversation", "request": {"method": "POST", "url": {"raw": "{{baseUrl}}/api/conversations"}, "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}"}]},
+        "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\"model\": \"gpt-4o-mini\"}"}},
+       "event": [{"listen": "test", "script": {"exec": ["pm.collectionVariables.set('conversationId', pm.response.json().id);"]}}]},
+      {"name": "Open conversation", "request": {"method": "GET", "url": "{{baseUrl}}/api/conversations/{{conversationId}}", "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}"}]}}},
+      {"name": "Ask assistant", "request": {"method": "POST", "url": "{{baseUrl}}/v1/chat/completions", "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{token}}"}]},
+        "header": [{"key": "Content-Type", "value": "application/json"}, {"key": "Accept", "value": "text/event-stream"}],
+        "body": {"mode": "raw", "raw": "{\"model\": \"gpt-4o-mini\", \"conversation_id\": \"{{conversationId}}\", \"stream\": true, \"messages\": [{\"role\": \"user\", \"content\": \"Where is my order?\"}]}"}}}
+    ]}
+  ]
+}

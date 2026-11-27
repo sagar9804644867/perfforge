@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="40" viewBox="0 0 200 40"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#5eb3ff"/><stop offset="1" stop-color="#38e1c6"/></linearGradient></defs>
+<rect x="2" y="6" width="28" height="28" rx="8" fill="url(#g)"/><path d="M9 26 L15 18 L19 22 L25 12" stroke="#0a1430" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="38" y="28" font-family="Space Grotesk,Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#ffffff">Perf<tspan fill="url(#g)">Forge</tspan></text></svg>

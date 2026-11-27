@@ -1,0 +1,6 @@
+# What Streamlit Community Cloud installs (the web app). Python 3.10 - 3.13.
+streamlit>=1.50
+pandas>=2.0
+PyYAML>=6.0
+requests>=2.31
+openpyxl>=3.1

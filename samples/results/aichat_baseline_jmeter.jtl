@@ -1,0 +1,43 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect,llm_tokens,llm_ttft_ms,llm_tpot_ms,llm_tokens_per_s
+1795795849918,2,01_01_POST_login,200,OK,TG 1-1,text,true,,1000,200,1,1,http://127.0.0.1:34767/api/login,2,0,1,,,,
+1795795849970,1,02_01_POST_conversations,200,OK,TG 1-1,text,true,,1000,200,1,1,http://127.0.0.1:34767/api/conversations,1,0,1,,,,
+1795795850021,41,03_01_POST_rag_search,200,OK,TG 1-1,text,true,,1000,200,1,1,http://127.0.0.1:34767/api/rag/search,41,0,1,,,,
+1795795850112,517,03_02_POST_chat_completions,200,OK,TG 1-1,text,true,,1000,200,1,1,http://127.0.0.1:34767/v1/chat/completions,151,0,1,24,151,15.9,46.4
+1795795850679,1,01_01_POST_login,200,OK,TG 1-1,text,true,,1000,200,1,1,http://127.0.0.1:34767/api/login,1,0,1,,,,
+1795795850730,1,02_01_POST_conversations,200,OK,TG 1-1,text,true,,1000,200,1,1,http://127.0.0.1:34767/api/conversations,1,0,1,,,,
+1795795850781,41,03_01_POST_rag_search,200,OK,TG 1-1,text,true,,1000,200,1,1,http://127.0.0.1:34767/api/rag/search,41,0,1,,,,
+1795795850872,516,03_02_POST_chat_completions,200,OK,TG 1-1,text,true,,1000,200,1,1,http://127.0.0.1:34767/v1/chat/completions,151,0,1,24,151,15.9,46.5
+1795795851438,1,01_01_POST_login,200,OK,TG 1-1,text,true,,1000,200,1,1,http://127.0.0.1:34767/api/login,1,0,1,,,,
+1795795851489,1,02_01_POST_conversations,200,OK,TG 1-1,text,true,,1000,200,1,1,http://127.0.0.1:34767/api/conversations,1,0,1,,,,
+1795795851540,41,03_01_POST_rag_search,200,OK,TG 1-1,text,true,,1000,200,1,1,http://127.0.0.1:34767/api/rag/search,41,0,1,,,,
+1795795851631,516,03_02_POST_chat_completions,200,OK,TG 1-1,text,true,,1000,200,1,1,http://127.0.0.1:34767/v1/chat/completions,151,0,1,24,151,15.9,46.5
+1795795852197,1,01_01_POST_login,200,OK,TG 1-1,text,true,,1000,200,1,1,http://127.0.0.1:34767/api/login,1,0,1,,,,
+1795795852248,1,02_01_POST_conversations,200,OK,TG 1-1,text,true,,1000,200,1,1,http://127.0.0.1:34767/api/conversations,1,0,1,,,,
+1795795852299,41,03_01_POST_rag_search,200,OK,TG 1-1,text,true,,1000,200,1,1,http://127.0.0.1:34767/api/rag/search,41,0,1,,,,
+1795795852390,517,03_02_POST_chat_completions,200,OK,TG 1-1,text,true,,1000,200,1,1,http://127.0.0.1:34767/v1/chat/completions,151,0,1,24,151,15.9,46.4
+1795795852957,1,01_01_POST_login,200,OK,TG 1-1,text,true,,1000,200,1,1,http://127.0.0.1:34767/api/login,1,0,1,,,,
+1795795853008,1,02_01_POST_conversations,200,OK,TG 1-1,text,true,,1000,200,1,1,http://127.0.0.1:34767/api/conversations,1,0,1,,,,
+1795795853059,41,03_01_POST_rag_search,200,OK,TG 1-1,text,true,,1000,200,1,1,http://127.0.0.1:34767/api/rag/search,41,0,1,,,,
+1795795853150,515,03_02_POST_chat_completions,200,OK,TG 1-1,text,true,,1000,200,1,1,http://127.0.0.1:34767/v1/chat/completions,151,0,1,24,151,15.8,46.6
+1795795853715,1,01_01_POST_login,200,OK,TG 1-1,text,true,,1000,200,1,1,http://127.0.0.1:34767/api/login,1,0,1,,,,
+1795795853766,1,02_01_POST_conversations,200,OK,TG 1-1,text,true,,1000,200,1,1,http://127.0.0.1:34767/api/conversations,1,0,1,,,,
+1795795853817,41,03_01_POST_rag_search,200,OK,TG 1-1,text,true,,1000,200,1,1,http://127.0.0.1:34767/api/rag/search,41,0,1,,,,
+1795795853908,516,03_02_POST_chat_completions,200,OK,TG 1-1,text,true,,1000,200,1,1,http://127.0.0.1:34767/v1/chat/completions,151,0,1,24,151,15.9,46.5
+1795795849918,2,WEB_AIChat_01_Login,200,"Number of samples in transaction : 1, number of failing samples : 0",TG 1-1,,true,,0,0,1,1,null,0,0,0,,,,
+1795795849970,1,WEB_AIChat_02_NewChat,200,"Number of samples in transaction : 1, number of failing samples : 0",TG 1-1,,true,,0,0,1,1,null,0,0,0,,,,
+1795795850021,558,WEB_AIChat_03_AskQuestion,200,"Number of samples in transaction : 2, number of failing samples : 0",TG 1-1,,true,,0,0,1,1,null,0,0,0,,,,
+1795795850679,1,WEB_AIChat_01_Login,200,"Number of samples in transaction : 1, number of failing samples : 0",TG 1-1,,true,,0,0,1,1,null,0,0,0,,,,
+1795795850730,1,WEB_AIChat_02_NewChat,200,"Number of samples in transaction : 1, number of failing samples : 0",TG 1-1,,true,,0,0,1,1,null,0,0,0,,,,
+1795795850781,557,WEB_AIChat_03_AskQuestion,200,"Number of samples in transaction : 2, number of failing samples : 0",TG 1-1,,true,,0,0,1,1,null,0,0,0,,,,
+1795795851438,1,WEB_AIChat_01_Login,200,"Number of samples in transaction : 1, number of failing samples : 0",TG 1-1,,true,,0,0,1,1,null,0,0,0,,,,
+1795795851489,1,WEB_AIChat_02_NewChat,200,"Number of samples in transaction : 1, number of failing samples : 0",TG 1-1,,true,,0,0,1,1,null,0,0,0,,,,
+1795795851540,557,WEB_AIChat_03_AskQuestion,200,"Number of samples in transaction : 2, number of failing samples : 0",TG 1-1,,true,,0,0,1,1,null,0,0,0,,,,
+1795795852197,1,WEB_AIChat_01_Login,200,"Number of samples in transaction : 1, number of failing samples : 0",TG 1-1,,true,,0,0,1,1,null,0,0,0,,,,
+1795795852248,1,WEB_AIChat_02_NewChat,200,"Number of samples in transaction : 1, number of failing samples : 0",TG 1-1,,true,,0,0,1,1,null,0,0,0,,,,
+1795795852299,558,WEB_AIChat_03_AskQuestion,200,"Number of samples in transaction : 2, number of failing samples : 0",TG 1-1,,true,,0,0,1,1,null,0,0,0,,,,
+1795795852957,1,WEB_AIChat_01_Login,200,"Number of samples in transaction : 1, number of failing samples : 0",TG 1-1,,true,,0,0,1,1,null,0,0,0,,,,
+1795795853008,1,WEB_AIChat_02_NewChat,200,"Number of samples in transaction : 1, number of failing samples : 0",TG 1-1,,true,,0,0,1,1,null,0,0,0,,,,
+1795795853059,556,WEB_AIChat_03_AskQuestion,200,"Number of samples in transaction : 2, number of failing samples : 0",TG 1-1,,true,,0,0,1,1,null,0,0,0,,,,
+1795795853715,1,WEB_AIChat_01_Login,200,"Number of samples in transaction : 1, number of failing samples : 0",TG 1-1,,true,,0,0,1,1,null,0,0,0,,,,
+1795795853766,1,WEB_AIChat_02_NewChat,200,"Number of samples in transaction : 1, number of failing samples : 0",TG 1-1,,true,,0,0,1,1,null,0,0,0,,,,
+1795795853817,557,WEB_AIChat_03_AskQuestion,200,"Number of samples in transaction : 2, number of failing samples : 0",TG 1-1,,true,,0,0,1,1,null,0,0,0,,,,

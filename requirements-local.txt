@@ -1,0 +1,7 @@
+# Everything for your own machine: the app + mobile recorder (MCP) + web recorder + test tools.
+-r requirements.txt
+mitmproxy>=10.0
+mcp>=1.2
+cryptography>=41
+locust>=2.20             # to run Locust exports and the tests
+playwright>=1.40         # web recorder; then run: python -m playwright install chromium

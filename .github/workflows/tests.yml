@@ -1,0 +1,43 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  platform:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-local.txt
+      - run: python -m playwright install --with-deps chromium
+      - name: k6 (to run the k6 exports for real)
+        run: |
+          curl -sSL https://github.com/grafana/k6/releases/download/v0.54.0/k6-v0.54.0-linux-amd64.tar.gz | tar xz -C "$RUNNER_TEMP"
+          echo "K6=$RUNNER_TEMP/k6-v0.54.0-linux-amd64/k6" >> "$GITHUB_ENV"
+      - name: Groovy (to run the generated JSR223 scripts for real)
+        run: |
+          npm pack npm-groovy-lint@19.0.0 --silent
+          mkdir -p "$RUNNER_TEMP/groovy" && tar xzf npm-groovy-lint-19.0.0.tgz -C "$RUNNER_TEMP/groovy"
+          echo "GROOVY_CP=$RUNNER_TEMP/groovy/package/lib/java/groovy/lib/*" >> "$GITHUB_ENV"
+      - name: Platform - 5 apps x JMeter/k6/Locust/Gatling, SAP, AI metrics, specs, workload, AI mode, results, APM, reports
+        run: python tests/test_platform.py
+      - name: Success-rate benchmark (rule-based)
+        run: python tests/benchmark.py
+      - name: Banking app (record twice, strict backend, 3rd unrecorded user)
+        run: python tests/test_e2e.py
+      - name: GraphQL/XML app (no step markers, signature flag)
+        run: python tests/test_e2e_shop.py
+      - name: JMX checkpoint (catches GUI-breaking mistakes)
+        run: python tests/test_jmx_checkpoint.py
+      - name: Web app (real Chromium recording) + body and correlation assertions
+        run: python tests/test_web_and_body.py
+      - name: Real-world HAR quirks (no crash, valid JMX)
+        run: python tests/test_har_robustness.py
+      - name: Think time, pacing, test-data mode
+        run: python tests/test_workload.py
+      - name: UI - click through every page in Chromium
+        run: |
+          streamlit run streamlit_app.py --server.headless true --server.port 8502 &
+          sleep 15
+          python tests/test_ui.py http://localhost:8502
