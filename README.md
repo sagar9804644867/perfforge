@@ -7,7 +7,7 @@ It builds correlated, parameterised scripts for **JMeter, k6, Locust and Gatling
 production logs. After you run the test, it turns the results and your APM data into an **engineering report** and a
 **plain-language summary for stakeholders**.
 
-- 🌐 **Live demo:** `https://perfforge-studio.streamlit.app/` (demo data only)
+- 🌐 **Live demo:** `https://perfforge-studio.streamlit.app` (demo data only)
 - 💻 **For real projects:** run it on your own machine. Nothing leaves your computer ([Run it locally](#run-it-locally))
 
 ```mermaid
