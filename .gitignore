@@ -6,3 +6,4 @@ perfforge_out/
 perfforge_export/
 *.log
 .streamlit/secrets.toml
+!samples/**/*.log
